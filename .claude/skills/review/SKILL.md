@@ -1,6 +1,6 @@
 ---
 name: review
-description: GitHub の PR をレビューする。`/review` が指定されたときや、PR の実装を確認してレビューコメントを書くよう頼まれたときに使う。指摘への対応を確認する再レビューにも使う。
+description: GitHub の PR をレビューする。`/review` が指定されたときや、PR の実装を確認してレビューコメントを書くか、Approve するよう頼まれたときに使う。指摘への対応を確認する再レビューにも使う。
 ---
 
 ## レビューの進め方
@@ -12,7 +12,7 @@ description: GitHub の PR をレビューする。`/review` が指定された�
 
 ## 投稿ユーザー
 
-投稿する GitHub のユーザー名が指定された場合は、そのユーザーでコメントを投稿します。指定がなければ、今まで通り `gh` のデフォルトの認証を使います。
+GitHub のユーザー名が指定された場合は、そのユーザーでコメントの投稿や Approve を行います。指定がなければ、今まで通り `gh` のデフォルトの認証を使います。
 
 ユーザー名が指定された場合は、対象 PR のホストを `host`、指定されたユーザー名を `review_user` に設定し、保存済みのトークンを取得します。
 
@@ -29,7 +29,7 @@ GH_TOKEN="$review_token" GH_ENTERPRISE_TOKEN="$review_token" \
   gh api --hostname "$host" user --jq '.login'
 ```
 
-このスキル内のすべての `gh` コマンドに同じ認証情報を渡します。インラインコメント、`LGTM`、再レビューの返信、スレッドの resolve にも適用します。`gh auth switch` や環境変数の `export` は使わず、デフォルトの認証設定を変えません。
+このスキル内のすべての `gh` コマンドに同じ認証情報を渡します。インラインコメント、Approve、再レビューの返信、スレッドの resolve にも適用します。`gh auth switch` や環境変数の `export` は使わず、デフォルトの認証設定を変えません。
 
 [トークンの取得](https://cli.github.com/manual/gh_auth_token)、[認証用の環境変数](https://cli.github.com/manual/gh_help_environment)
 
@@ -58,7 +58,7 @@ Google の `eng-practices` にある [レビューガイド](https://google.gith
 
 ## 投稿手順
 
-ユーザーが `/review` を指定した場合や投稿を依頼した場合は、GitHub にコメントを投稿します。下書きの依頼にはチャットで返します。GitHub 上の操作は、コメントの投稿と、再レビューでのスレッドの resolve に限ります。
+ユーザーが `/review` を指定した場合やレビュー結果の投稿を依頼した場合は、GitHub にレビュー結果を投稿します。下書きの依頼にはチャットで返します。GitHub 上の操作は、コメントの投稿、Approve、再レビューでのスレッドの resolve に限ります。
 
 - 投稿前に `gh pr view --json headRefOid` で確認した SHA と、レビューした SHA が一致することを確認する。変わっていれば新しい差分を読み、指摘と行番号を見直す
 - 指摘がある場合は、次の方法でインラインコメントを投稿する。`line` は差分に表示されるファイルの行番号を指定する。追加行と差分に表示される未変更行は `RIGHT`、削除行は `LEFT` を使う。本文は `body_file` に保存する
@@ -71,11 +71,14 @@ gh api --hostname "$host" --method POST "repos/$owner/$repo/pulls/$pr/comments" 
 
 [GitHub のインラインコメント API](https://docs.github.com/en/rest/pulls/comments#create-a-review-comment-for-a-pull-request)
 
-- レビューを終えて指摘が1件もない場合と、再レビューですべての指摘が解消した場合に限り、`LGTM` を [`format-github-comment`](../format-github-comment/SKILL.md) で整え、ラベルを付けずに PR 全体へ通常のコメントとして投稿する
+- 初回レビューで指摘が1件もない場合と、再レビューですべての指摘が解消し、新しい指摘もない場合に限り、レビューしたコミットを指定して PR を Approve する。`LGTM` は [`format-github-comment`](../format-github-comment/SKILL.md) に従ってラベルなしで整え、レビュー本文として `body_file` に保存する
 
 ```bash
-gh pr comment "$pr" --repo "$host/$owner/$repo" --body-file "$body_file"
+gh api --hostname "$host" --method POST "repos/$owner/$repo/pulls/$pr/reviews" \
+  -f event=APPROVE -f "commit_id=$head_sha" -F "body=@$body_file" --jq '.html_url'
 ```
+
+[GitHub のレビュー投稿 API](https://docs.github.com/en/rest/pulls/reviews#create-a-review-for-a-pull-request)
 
 ## 再レビュー
 
@@ -121,4 +124,4 @@ mutation($threadId:ID!) {
 ```
 
 4. 修正で新しい問題が見つかった場合は、通常の手順で新しい指摘として投稿する
-5. 自分の指摘がすべて解消し、新しい指摘もなければ、投稿手順と同じ方法で `LGTM` を投稿する。未解決の指摘が1件でも残っていれば投稿しない
+5. 自分の指摘がすべて解消し、新しい指摘もなければ、投稿手順に従って PR を Approve する
