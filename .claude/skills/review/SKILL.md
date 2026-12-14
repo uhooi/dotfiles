@@ -107,15 +107,15 @@ query($owner:String!, $repo:String!, $pr:Int!) {
 ```
 
 2. スレッドごとに返信と修正内容を読み、指摘が解消したか確認する。返信も修正もないスレッドには何もしない
-3. 結果をスレッドに返信する。書式は指摘コメントと同じだが、ラベルは付けない。`comment_id` にはスレッドの先頭のコメントの `databaseId` を指定する
-   - 対応に問題がなければ、その旨を返信してスレッドを resolve する
-   - 問題があれば、その旨を返信する。resolve はしない
+3. 既存スレッドへの返信は、元の指摘への対応に必要な追加の指摘がある場合に限る。返信の書式は指摘コメントと同じだが、ラベルは付けない。`comment_id` にはスレッドの先頭のコメントの `databaseId` を指定する
 
 ```bash
 gh api --hostname "$host" --method POST \
   "repos/$owner/$repo/pulls/$pr/comments/$comment_id/replies" \
   -F "body=@$body_file" --jq '.html_url'
 ```
+
+4. 指摘が解消したスレッドは resolve する
 
 ```bash
 gh api graphql --hostname "$host" -f query='
@@ -124,5 +124,5 @@ mutation($threadId:ID!) {
 }' -f threadId="$thread_id"
 ```
 
-4. 修正で新しい問題が見つかった場合は、通常の手順で新しい指摘として投稿する
-5. 自分の指摘がすべて解消し、新しい指摘もなければ、投稿手順に従って PR を Approve する
+5. 修正で新しい問題が見つかった場合は、通常の手順で新しい指摘として投稿する
+6. 自分の指摘がすべて解消し、新しい指摘もなければ、投稿手順に従って PR を Approve する
