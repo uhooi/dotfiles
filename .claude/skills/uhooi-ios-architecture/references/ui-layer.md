@@ -501,11 +501,18 @@ func refreshSakatsus() async {
 
 削除のように、先に画面を更新してから保存する場合は、失敗したら元に戻します。
 
+保存が終わるまで、次の操作は受け付けません。続けて受け付けると元に戻す値が古くなり、あとの保存が成功していても、消したはずの行が画面に戻ります。
+
 ```swift
 case let .onDelete(offsets: offsets):
+    guard !uiState.isSaving else {
+        return
+    }
     let oldValue = uiState.sakatsus
     // uiStateから削除する
+    uiState.isSaving = true
     Task {
+        defer { uiState.isSaving = false }
         do {
             try await repository.saveSakatsus(uiState.sakatsus)
         } catch {
@@ -514,6 +521,8 @@ case let .onDelete(offsets: offsets):
         }
     }
 ```
+
+`uiState.isSaving` は子ビューにも渡し、 `.deleteDisabled()` で保存中は削除できないようにします。
 
 ## 画面遷移
 
