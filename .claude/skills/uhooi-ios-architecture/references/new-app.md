@@ -97,11 +97,17 @@ let package = Package(
 )
 
 for target in package.targets {
+    target.swiftSettings = [
+        .enableUpcomingFeature("InternalImportsByDefault"), // SE-0409
+    ]
+
     if target.name != "LogCore" {
         target.dependencies.append("LogCore")
     }
 }
 ```
+
+`InternalImportsByDefault` は必ず有効にします。無効だと、 `package import SwiftUI` と `import SwiftUI` を同じモジュールに書けず、テンプレートから作った画面をビルドできません。
 
 ### 2. Core層を作る
 
