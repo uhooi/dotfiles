@@ -53,7 +53,7 @@ final class ___FILEBASENAMEASIDENTIFIER___ViewModel: ObservableObject {
 
     func send(_ action: ___FILEBASENAMEASIDENTIFIER___Action) {
         let message = "\(#function) action: \(action)"
-        Logger.standard.debug("\(message, privacy: .public)")
+        Logger.standard.debug("\(message, privacy: .private)")
 
         switch action {
         case let .screen(screenAction):
@@ -70,7 +70,7 @@ final class ___FILEBASENAMEASIDENTIFIER___ViewModel: ObservableObject {
 
     func sendAsync(_ asyncAction: ___FILEBASENAMEASIDENTIFIER___AsyncAction) async {
         let message = "\(#function) asyncAction: \(asyncAction)"
-        Logger.standard.debug("\(message, privacy: .public)")
+        Logger.standard.debug("\(message, privacy: .private)")
 
         switch asyncAction {
         case let .screen(screenAsyncAction):

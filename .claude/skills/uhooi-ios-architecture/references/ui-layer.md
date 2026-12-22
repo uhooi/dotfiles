@@ -380,7 +380,7 @@ final class SakatsuListViewModel: ObservableObject {
 
     func send(_ action: SakatsuListAction) {
         let message = "\(#function) action: \(action)"
-        Logger.standard.debug("\(message, privacy: .public)")
+        Logger.standard.debug("\(message, privacy: .private)")
 
         switch action {
         case let .screen(screenAction):
@@ -398,7 +398,7 @@ final class SakatsuListViewModel: ObservableObject {
 
     func sendAsync(_ asyncAction: SakatsuListAsyncAction) async {
         let message = "\(#function) asyncAction: \(asyncAction)"
-        Logger.standard.debug("\(message, privacy: .public)")
+        Logger.standard.debug("\(message, privacy: .private)")
 
         switch asyncAction {
         ...
@@ -427,6 +427,7 @@ private extension SakatsuListViewModel {
     - こうするとテストでモックへ差し替えられる
 - ログを出すなら `send()` と `sendAsync()` の先頭に書く
     - 入口が1つなので、1行書くだけでその画面のイベントをすべて追える
+    - アクションの関連値には検索語などの入力内容が入る。 `privacy: .public` で出さない
 - `switch` は必ず網羅する。 `default` を書かない
 - 各ケースは1つの空行で区切る
 - ロジックが長くなったら `private extension` のメソッドへ切り出す
