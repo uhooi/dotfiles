@@ -100,6 +100,3 @@ Lokiでは次の3つを用意しています。
 | Core | `{機能名}Core` | `Sources/Core/{機能名}/` |
 
 ターゲット名と `path` は必ず両方書きます。 `path` を省略するとディレクトリ名とターゲット名を揃える必要があり、上の構成にできません。
-
-String(localized: "Sakatsu list", bundle: .module)
-```
