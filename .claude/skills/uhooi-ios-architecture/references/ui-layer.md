@@ -420,7 +420,7 @@ private extension SakatsuListViewModel {
 - `@MainActor` を付けた `final class` にし、 `ObservableObject` に準拠する
     - iOS 16をサポートするため `@Observable` は使わない
 - `@Published private(set) var uiState` の1つだけを公開する
-- UIフレームワーク（ `UIKit` ・ `SwiftUI` ）をインポートしない
+- UIフレームワーク（ `UIKit` ・ `SwiftUI` ）はできる限りインポートしない
 - 依存はすべて `init` の引数で受け取り、デフォルト引数に本番の実装を指定する
     - `repository: some SakatsuRepository = DefaultSakatsuRepository.shared`
     - 型は `some` で受けてプロパティは `any` で持つ
@@ -576,6 +576,6 @@ private extension ProductionRootScreen {
 
 - ビューは単体テストを書かない
     - UIは手動でテストすることが多く、費用対効果に合わない
-    - だからこそ、ビューに分岐やロジックを書きません
+    - だからこそ、ビューにはできる限り分岐やロジックを書きません
 - ビューモデルとData層はテストを書ける
     - 依存をデフォルト引数で受けているため、モックに差し替えられる
