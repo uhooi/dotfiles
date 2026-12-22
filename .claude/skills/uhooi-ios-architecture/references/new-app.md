@@ -180,7 +180,7 @@ private extension ProductionRootScreen {
 
 `Develop` も同じ形で作ります。デバッグ用の画面はここだけに載せます。
 
-`Catalog` は [Playbook](https://github.com/playbook-ui/playbook-ios) を使います。
+`Catalog` は [Playbook](https://github.com/playbook-ui/playbook-ios) を使います。最初はギャラリーを表示するだけにします。
 
 ```swift
 public import SwiftUI
@@ -188,14 +188,14 @@ import PlaybookUI
 
 public struct CatalogRootScreen: View {
     public var body: some View {
-        PlaybookScreen()
+        PlaybookGallery()
     }
 
-    public init() {
-        Playbook.default.add(AllScenarios.self)
-    }
+    public init() {}
 }
 ```
+
+画面ができたら、 `ScenarioProvider` に準拠した型でシナリオを作り、 `init` で `Playbook.default.add(...)` を呼んで登録します。書き方はLokiの `Sources/Apps/Catalog/` を見てください。
 
 ### 4. Xcodeプロジェクトを作る
 
