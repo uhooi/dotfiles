@@ -230,9 +230,10 @@ struct ProductionApp: App {
 
 ### 6. 最初の画面を作る
 
-`scripts/new-screen.sh` でテンプレートを生成します。
+Featureモジュールのディレクトリを作り、 `scripts/new-screen.sh` でテンプレートを生成します。
 
 ```shell
+$ mkdir -p {アプリ名}Package/Sources/Features/Home
 $ .claude/skills/uhooi-ios-architecture/scripts/new-screen.sh Home {アプリ名}Package/Sources/Features/Home
 ```
 

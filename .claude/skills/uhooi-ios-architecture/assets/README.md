@@ -30,7 +30,7 @@ Xcodeを開かずに作るときは、スクリプトを使います。
 $ .claude/skills/uhooi-ios-architecture/scripts/new-screen.sh SakatsuList LokiPackage/Sources/Features/Sakatsu
 ```
 
-引数は画面名（UpperCamelCase）と、置き先のディレクトリです。 `{置き先}/{画面名}/` に3ファイルを作ります。
+引数は画面名（UpperCamelCase）と、置き先のディレクトリです。 `{置き先}/{画面名}/` を作り、そこに3ファイルを置きます。置き先がない、または `{置き先}/{画面名}/` がすでにあると止まります。
 
 ## 作ったあとにやること
 

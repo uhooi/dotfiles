@@ -137,12 +137,11 @@ sequenceDiagram
 
 ### 画面を追加する
 
-1. どのFeatureモジュールに置くか決める。既存のどれにも属さないなら新しく作る
-2. `Sources/Features/{機能名}/{画面名}/` を作る
-3. テンプレートから3ファイルを生成する（後述）
-4. UI stateとアクションを埋める
-5. Appsのルート画面にナビゲーションを追加する
-6. ビルドして動きを確認する
+1. どのFeatureモジュールに置くか決める。既存のどれにも属さないなら `Sources/Features/{機能名}/` を作る
+2. テンプレートから3ファイルを生成する（後述）。 `{画面名}/` はこのとき作られるので、先に作らない
+3. UI stateとアクションを埋める
+4. Appsのルート画面にナビゲーションを追加する
+5. ビルドして動きを確認する
 
 テンプレートは `scripts/new-screen.sh` で生成できます。
 
@@ -150,7 +149,7 @@ sequenceDiagram
 $ .claude/skills/uhooi-ios-architecture/scripts/new-screen.sh SakatsuList LokiPackage/Sources/Features/Sakatsu
 ```
 
-引数は画面名（UpperCamelCase）と、置き先のディレクトリです。 `{置き先}/{画面名}/` に3ファイルを作ります。
+引数は画面名（UpperCamelCase）と、置き先のディレクトリです。 `{置き先}/{画面名}/` を作り、そこに3ファイルを置きます。置き先がない、または `{置き先}/{画面名}/` がすでにあると止まります。
 
 自分で作るときはXcodeから作るのが早いです。 [assets/](assets/) のテンプレートはXcodeのファイルテンプレートの形式なので、Xcodeが読む場所に置けば File > New > File... から選べます。置き方は [assets/README.md](assets/README.md) を読んでください。
 
