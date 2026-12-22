@@ -254,6 +254,25 @@ $ .claude/skills/uhooi-ios-architecture/scripts/new-screen.sh Home {アプリ名
 ),
 ```
 
+次の2つも作ります。どちらかが欠けるとビルドできません。
+
+- `Sources/Features/Home/Resources/Localizable.xcstrings`
+    - テンプレートは文言を `bundle: .module` で読む。リソースがないモジュールには `.module` が作られない
+- `Tests/Features/HomeTests/HomeFeatureTests.swift`
+    - テストターゲットの `path` にファイルがないと、パッケージを読み込めない
+
+`Localizable.xcstrings` の最初の中身は次のとおりです。
+
+```json
+{
+  "sourceLanguage" : "ja",
+  "strings" : {
+
+  },
+  "version" : "1.0"
+}
+```
+
 `productionFeatures` にも `"HomeFeature"` を足し、Apps層のルート画面から呼びます。
 
 ### 7. ビルドできることを確認する
