@@ -1,4 +1,4 @@
-import SwiftUI
+package import SwiftUI
 import UICore
 
 // MARK: - Actions
@@ -13,10 +13,10 @@ enum ___FILEBASENAMEASIDENTIFIER___ScreenAsyncAction {
 
 // MARK: - View
 
-struct ___FILEBASENAMEASIDENTIFIER___Screen: View {
+package struct ___FILEBASENAMEASIDENTIFIER___Screen: View {
     @StateObject private var viewModel: ___FILEBASENAMEASIDENTIFIER___ViewModel
 
-    var body: some View {
+    package var body: some View {
         ___FILEBASENAMEASIDENTIFIER___View(
             // TODO: uiStateから表示に必要な値だけ渡す
             send: { action in
@@ -33,7 +33,7 @@ struct ___FILEBASENAMEASIDENTIFIER___Screen: View {
         }
     }
 
-    init() {
+    package init() {
         self._viewModel = StateObject(wrappedValue: ___FILEBASENAMEASIDENTIFIER___ViewModel())
     }
 }
