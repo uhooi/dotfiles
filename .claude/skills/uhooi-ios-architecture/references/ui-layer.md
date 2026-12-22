@@ -113,9 +113,19 @@ case let .view(viewAsyncAction):
 | 種類 | 送るメソッド | 使う場面 |
 | --- | --- | --- |
 | `Action` | `send(_:)` | ボタンのタップ、値の変更など普通の操作 |
-| `AsyncAction` | `sendAsync(_:) async` | `.task` や `.refreshable` など、SwiftUIが非同期を要求する場面 |
+| `AsyncAction` | `sendAsync(_:) async` | 非同期処理が必要な操作。 `.task` や `.refreshable` など |
 
-`send()` の中で非同期処理が必要なら、ビューモデルの中で `Task { ... }` を作ります。ビューには書きません。
+`Task { ... }` はできる限りビューに書き、 `sendAsync()` を呼びます。ビューモデルの中で `Task { ... }` を作ると、単体テストで処理の終わりを待てないためです。
+
+```swift
+Button {
+    Task {
+        await viewModel.sendAsync(.screen(.onSaveButtonClick))
+    }
+} label: { ... }
+```
+
+ビューに書くのが難しければ、 `send()` の中で `Task { ... }` を作ってもかまいません。
 
 ## {画面名}Screen（親ビュー）
 
@@ -481,8 +491,8 @@ enum SakatsuInputError: LocalizedError {
 
 ### 非同期処理とキャンセル
 
-- `send()` の中で非同期が必要なら `Task { ... }` を作る
-- `sendAsync()` はそのまま `await` する
+- 非同期処理はできる限り `sendAsync()` で受け、そのまま `await` する
+- `send()` の中でどうしても非同期が必要なら `Task { ... }` を作る
 - キャンセルは握りつぶす。エラーとして表示しない
 
 ```swift
