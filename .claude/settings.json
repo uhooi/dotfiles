@@ -59,7 +59,8 @@
   },
   "enabledPlugins": {
     "swift-lsp@claude-plugins-official": true,
-    "pstack@cursor-plugins": true
+    "pstack@cursor-plugins": true,
+    "atlassian-mcp@anthropic-plugin-directory": true
   },
   "extraKnownMarketplaces": {
     "cursor-plugins": {
