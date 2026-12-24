@@ -78,3 +78,6 @@ import SwiftUI           // internal な View を定義するファイル
 - 引数が複数行なら、最後の引数のあとにもカンマを付ける（trailing comma）
 - ログは必要に応じて出す。 `send()` の先頭に1行書くと、その画面のイベントをすべて追える
 - 画像だけのボタンには `.accessibilityLabel(...)` を付ける
+- Xcodeに組み込まれているスキルなど、Apple公式のスキルがあれば使う
+    - スキルの一覧になければ、Xcodeの中から探して読む（ `{Xcode.app}/Contents/PlugIns/IDEIntelligenceChat.framework/` の `*.idechatprompttemplate` など）
+    - UiAのルールと食い違うときはUiAを優先し、食い違いを伝える
